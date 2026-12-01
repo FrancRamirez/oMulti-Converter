@@ -1,0 +1,212 @@
+==============================================================
+ oMULTI CONVERTER - HOJA DE RUTA
+==============================================================
+Conversor y compresor de imagenes y video que procesa TODO
+en el navegador (los archivos nunca salen del dispositivo).
+
+Como usar esta hoja:
+  [ ]  pendiente
+  [x]  hecho
+  [~]  en progreso
+  [-]  descartado / cambiado (anota el motivo al lado)
+
+Notas libres, fechas y decisiones: usa las lineas "NOTAS:".
+
+--------------------------------------------------------------
+ PRINCIPIO
+--------------------------------------------------------------
+Cada etapa termina con algo que funciona y se puede publicar.
+Prioridad si hay poco tiempo: Etapas 0 -> 1 -> 2 -> 3 -> 5.
+
+
+==============================================================
+ ETAPA 0 - PREPARACION
+==============================================================
+[ ] Definir alcance de la v1 (imagenes primero, video despues)
+[ ] Elegir licencia (ej. MIT)
+[ ] Crear repositorio en GitHub: oMulti-Converter
+[ ] README inicial: problema + promesa "todo es local"
+[ ] Stack: JavaScript/TypeScript + Vite, sin framework pesado
+[ ] Publicar en Cloudflare Pages (permite _headers para COOP/COEP)
+[ ] Conectar dominio o subdominio
+
+LISTO CUANDO: el repo existe y se publica una pagina en blanco.
+NOTAS:
+
+
+==============================================================
+ ETAPA 1 - NUCLEO MINIMO DE IMAGENES (MVP)
+==============================================================
+[x] Cargar archivos: selector de archivos
+[x] Cargar archivos: arrastrar y soltar
+[x] Cargar archivos: pegar desde el portapapeles
+[x] Decodificar con createImageBitmap
+[x] Procesar en un Web Worker con OffscreenCanvas
+[x] Convertir entre JPEG, PNG y WebP
+[x] Slider de calidad
+[x] Descarga individual
+[x] Deteccion de capacidades (probar que formatos codifica el
+    navegador y mostrar solo esos)
+
+LISTO CUANDO: arrastras una foto, la conviertes y la descargas
+sin que la interfaz se congele.
+NOTAS:
+
+
+==============================================================
+ ETAPA 2 - CONTROL DE TAMANO Y CALIDAD
+==============================================================
+[x] Redimensionar por pixeles
+[x] Redimensionar por porcentaje
+[x] Redimensionar por lado mayor
+[x] Opcion "no agrandar"
+[x] Objetivo de tamano ("menos de X MB") con busqueda binaria
+[x] Correccion de orientacion EXIF
+[x] Fondo configurable al pasar PNG con transparencia a JPG
+[x] Mostrar tamano original vs final y % ahorrado
+
+LISTO CUANDO: pides "menos de 1 MB" y la herramienta se acerca
+sola, con buen resultado en fotos de celular.
+NOTAS:
+
+
+==============================================================
+ ETAPA 3 - LOTES Y COLA DE TRABAJO
+==============================================================
+[x] Varios archivos a la vez
+[x] Cola con concurrencia limitada (2-3 a la vez)
+[x] Progreso por archivo
+[x] Cancelar y reintentar
+[x] Descarga en ZIP en streaming (fflate o client-zip)
+[x] Liberar memoria entre archivos
+[x] Manejo de errores sin detener el lote
+[x] Prueba de estres: 50 fotos grandes sin cerrar la pestana
+
+[x] Convertir imagenes individualmente (boton por tarjeta + casillas de seleccion)
+
+LISTO CUANDO: un lote grande termina estable y entrega un ZIP.
+NOTAS:
+
+
+==============================================================
+ ETAPA 4 - DIFERENCIADORES DE EXPERIENCIA
+==============================================================
+[x] Comparador antes/despues (slider)
+[x] Ver y quitar metadatos (EXIF, GPS)
+[x] Presets: WhatsApp, web, Discord 10 MB, email
+[x] Presets propios guardados en el navegador
+[x] Plantilla de nombres de archivo ({nombre}_{ancho}px.{ext})
+[x] Modo simple y modo avanzado
+
+LISTO CUANDO: se usa en dos clics con un preset, o a fondo
+desde el modo avanzado.
+NOTAS:
+
+
+==============================================================
+ ETAPA 5 - PULIDO Y PUBLICACION DE LA v1   (HITO PRINCIPAL)
+==============================================================
+[x] Diseno responsive
+[x] Tema claro y oscuro
+[x] Accesibilidad (teclado, etiquetas, contraste)
+[x] CSP estricta, sin analiticas ni peticiones externas
+[x] Comprobar que funciona en modo avion
+[ ] Pruebas en Chrome, Firefox, Safari y moviles
+[x] Mensajes de error claros
+[~] Lighthouse
+[~] README completo: capturas + decisiones tecnicas (por que
+    local, manejo de memoria, limites)
+[ ] Publicar y agregar al portfolio
+
+LISTO CUANDO: es presentable a reclutadores.
+NOTAS:
+  Codigo listo (Etapa 5, parte 1). Pendiente de probar a mano: ver docs/pruebas-manuales.md
+  [~] = hecho en codigo, falta verificar en navegadores/dispositivos reales o publicar.
+
+
+==============================================================
+ ETAPA 6 - PWA Y MULTILENGUAJE
+==============================================================
+[ ] Service worker
+[ ] Instalable y funcional sin conexion
+[ ] Espanol e ingles
+[ ] Atajos de teclado
+
+NOTAS:
+
+
+==============================================================
+ ETAPA 7 - MEJOR COMPRESION CON WEBASSEMBLY
+==============================================================
+[ ] MozJPEG (JPEG mas liviano que el de Canvas)
+[ ] AVIF con codificador WASM (carga bajo demanda, avisar que
+    es mas lento)
+[ ] HEIC como entrada (fotos de iPhone)
+[ ] Elegir codificador automaticamente segun formato y navegador
+
+NOTAS:
+
+
+==============================================================
+ ETAPA 8 - VIDEO
+==============================================================
+[ ] Cargar ffmpeg.wasm solo cuando se necesite (barra de
+    descarga + cache)
+[ ] Configurar COOP/COEP en _headers (se retiraron en la Etapa 5: solo hacen falta aqui)
+[ ] Probar que nada de terceros se rompa con COOP/COEP
+[ ] Conversion basica a WebM y MP4 (resolucion y calidad)
+[ ] Recorte de tiempo
+[ ] Silenciar
+[ ] Extraer audio
+[ ] Ruta rapida con WebCodecs (respaldo: ffmpeg.wasm)
+[ ] Limites claros de tamano y duracion, con aviso previo
+[ ] Revisar licencia de la build de ffmpeg (LGPL vs GPL)
+
+NOTAS:
+
+
+==============================================================
+ ETAPA 9 - EXTRAS (segun el tiempo)
+==============================================================
+[ ] Guardar directo en carpeta (File System Access API)
+[ ] Metricas de calidad (SSIM / PSNR)
+[ ] Enlaces con ajustes compartibles (hash de la URL)
+[ ] GIF y WebP animado
+[ ] Extraer fotogramas de un video
+
+NOTAS:
+
+
+==============================================================
+ ESTRUCTURA DE CARPETAS SUGERIDA
+==============================================================
+oMulti-Converter/
+ |- index.html
+ |- _headers              (CSP y cabeceras en Cloudflare Pages; COOP/COEP en la Etapa 8)
+ |- src/
+ |   |- main.js           (arranque e interfaz)
+ |   |- ui/               (dropzone, cola, comparador)
+ |   |- workers/
+ |   |   '- image.worker.js
+ |   |- core/
+ |   |   |- capabilities.js   (deteccion de formatos y APIs)
+ |   |   |- queue.js          (cola y concurrencia)
+ |   |   |- presets.js
+ |   |   '- zip.js
+ |   '- codecs/           (modulos WASM, carga bajo demanda)
+ |- public/
+ '- README.md
+
+
+==============================================================
+ REGISTRO DE CAMBIOS Y DECISIONES
+==============================================================
+(Fecha - que cambio y por que)
+2026-11-29 - Etapa 1 implementada (pendiente de pruebas en navegador). Por ahora se procesa un archivo a la vez; los lotes llegan en la Etapa 3.
+2026-11-29 - Pulido de calidad (Etapa 1): calidad por defecto por formato (JPEG 90, WebP 85), suavizado alto y alfa sin premultiplicar. El limite real del codificador de Canvas se resuelve en la Etapa 7 (MozJPEG).
+2026-11-29 - Etapa 1 probada por Franc: funciona. Etapa 2 implementada (pendiente de pruebas): redimension por px/%/lado mayor con 'no agrandar', objetivo de peso con busqueda binaria (solo JPEG/WebP; PNG no tiene calidad), orientacion EXIF explicita, fondo configurable para JPEG, reduccion por pasos para mejor calidad al achicar.
+2026-11-29 - Etapa 2 probada por Franc: funciona. Etapa 3 implementada (pendiente de pruebas): lotes con cola de 2-3 workers, progreso por archivo, cancelar/reintentar, errores aislados por archivo, ZIP en streaming con client-zip (en Chromium escribe directo a disco). Con varios archivos la conversion arranca con 'Convertir todo' y los cambios de ajustes marcan 'desactualizado'. En modo px con proporcion, ancho x alto es una caja donde cada imagen debe caber. Falta la prueba de estres de 50 fotos grandes.
+2026-11-29 - Etapa 3 probada por Franc: estable, salvo la prueba de estres (sin fotos grandes a mano; queda pendiente). Etapa 4 implementada (pendiente de pruebas en navegador): comparador antes/despues, panel de metadatos EXIF/GPS (JPEG), presets (Equilibrado, WhatsApp, Web, Email, Discord 10 MB) y presets propios en localStorage, plantilla de nombres, modo simple/avanzado. Extra pedido: con mas de 1 imagen se muestra galeria de miniaturas (6 visibles + 'Mostrar todas' / 'Mostrar menos'). Los metadatos no se conservan en la salida porque la imagen se redibuja en canvas; 'quitar metadatos' es el comportamiento por defecto. Limites de Discord/WhatsApp pueden cambiar: verificarlos.
+2026-11-29 - Etapa 4 probada por Franc: funciona. Agregado a la Etapa 3: convertir imagenes individualmente (boton 'Convertir' por tarjeta) y casillas de seleccion con 'Convertir seleccionadas', 'Seleccionar todas' y ZIP solo de las seleccionadas. La prueba de estres de 50 fotos grandes sigue pendiente.
+2026-11-29 - Etapa 4 estable. Etapa 5 (parte de codigo): tema automatico/claro/oscuro con boton (sin parpadeo), responsive con tactil de 44 px, accesibilidad (landmarks, etiquetas, foco, aria-valuetext, axe-core sin violaciones, contraste medido), bordes de controles a 3:1, CSP revisada (+form-action, Permissions-Policy), preview con las mismas cabeceras, fetch eliminado del build, mensajes de error con accion y pista HEIC, README completo. Falta: modo avion, pruebas en navegadores, Lighthouse, capturas, publicar (ver docs/pruebas-manuales.md).
+2026-12-01 - Pruebas manuales de la Etapa 5 hechas por Franc: responsive, tema, teclado/lector, CSP, modo avion y prueba de estres (50 fotos) OK. Lighthouse: Accesibilidad 100, Buenas practicas 100, SEO 91, Rendimiento con error NO_NAVSTART (fallo de medicion, no de rendimiento). Cambios: se retiran COOP/COEP de _headers hasta la Etapa 8 (sospecha de interferencia con Lighthouse; ademas no aportan nada ahora), se agrega robots.txt (probable causa del 91 en SEO), mas espacio bajo la cabecera en movil, capturas en docs/capturas. Pendiente: repetir Lighthouse, repetir 2 capturas (galeria con lote completo, metadatos con foto con EXIF), tabla de navegadores, publicar.

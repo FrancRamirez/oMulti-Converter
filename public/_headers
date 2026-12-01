@@ -1,0 +1,9 @@
+# Cabeceras de Cloudflare Pages.
+# COOP/COEP (Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy) se añadirán en la Etapa 8:
+# solo hacen falta para ffmpeg.wasm (SharedArrayBuffer). Mientras tanto no aportan nada
+# y pueden interferir con herramientas de medición como Lighthouse.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

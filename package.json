@@ -1,0 +1,20 @@
+{
+  "name": "omulti-converter",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Conversor y compresor de imágenes y video que procesa todo en el navegador.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "client-zip": "^2.5.1"
+  }
+}

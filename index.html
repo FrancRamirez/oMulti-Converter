@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oMulti Converter</title>
+  <meta name="description" content="Convierte y comprime imágenes en tu navegador. Tus archivos nunca salen de tu dispositivo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
+  <script src="/tema.js"></script>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="cabecera">
+      <div>
+        <h1>oMulti Converter</h1>
+        <p>Convierte y comprime imágenes sin subirlas a ningún servidor. Todo ocurre en tu navegador.</p>
+      </div>
+      <button id="tema" class="boton pequeno secundario" type="button"></button>
+    </header>
+
+    <main id="contenido">
+    <div id="zona" class="zona" role="button" tabindex="0">
+      <strong>Arrastra una o varias imágenes aquí</strong>
+      <span>o haz clic para elegirlas. También puedes pegarlas con Ctrl+V.</span>
+      <input id="input-archivo" type="file" accept="image/*" multiple hidden>
+    </div>
+
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <section id="editor" class="editor" hidden aria-label="Conversión">
+      <div class="principal">
+        <figure id="marco" class="marco" hidden>
+          <div id="comp-unico"></div>
+          <figcaption id="datos-original"></figcaption>
+        </figure>
+
+        <details id="exif" class="exif" hidden>
+          <summary>Metadatos de la imagen original</summary>
+          <div id="exif-contenido"></div>
+        </details>
+
+        <div class="barra">
+          <button id="convertir-todo" class="boton" type="button" hidden>Convertir todo</button>
+          <button id="convertir-seleccion" class="boton secundario" type="button" hidden>Convertir seleccionadas</button>
+          <button id="seleccionar-todas" class="boton secundario" type="button" hidden>Seleccionar todas</button>
+          <button id="cancelar-todo" class="boton secundario" type="button" hidden>Cancelar todo</button>
+          <button id="descargar-zip" class="boton secundario" type="button" hidden>Descargar ZIP</button>
+          <button id="limpiar" class="boton secundario" type="button">Limpiar lista</button>
+        </div>
+        <p id="resumen" class="resumen" role="status" tabindex="-1"></p>
+        <ul id="lista" class="galeria"></ul>
+        <button id="alternar-lista" class="boton secundario alternar" type="button" aria-expanded="false" hidden></button>
+      </div>
+
+      <div class="controles">
+        <div class="modos" role="group" aria-label="Modo de uso">
+          <button id="modo-simple" class="boton pequeno secundario" type="button" aria-pressed="true">Simple</button>
+          <button id="modo-avanzado" class="boton pequeno secundario" type="button" aria-pressed="false">Avanzado</button>
+        </div>
+
+        <div class="grupo">
+          <span class="titulo">Presets</span>
+          <div id="presets" class="chips"></div>
+        </div>
+
+        <div id="panel-avanzado" hidden>
+          <div class="grupo">
+            <label for="formato">Formato de salida</label>
+            <select id="formato"></select>
+          </div>
+
+          <div id="calidad-fila" class="grupo">
+            <label for="calidad">Calidad <output id="calidad-valor" for="calidad"></output></label>
+            <input id="calidad" type="range" min="1" max="100" value="85">
+          </div>
+
+          <div id="fondo-fila" class="grupo" hidden>
+            <label for="fondo">Fondo para transparencias</label>
+            <input id="fondo" type="color" value="#ffffff">
+          </div>
+
+          <div class="grupo">
+            <label for="modo">Tamaño</label>
+            <select id="modo">
+              <option value="none">Mantener tamaño original</option>
+              <option value="px">Por píxeles</option>
+              <option value="porcentaje">Por porcentaje</option>
+              <option value="lado">Por lado mayor</option>
+            </select>
+
+            <div id="fila-px" class="fila-num" hidden>
+              <label class="sub" for="ancho">Ancho</label>
+              <input id="ancho" type="number" min="1" inputmode="numeric">
+              <label class="sub" for="alto">Alto</label>
+              <input id="alto" type="number" min="1" inputmode="numeric">
+            </div>
+            <label id="fila-proporcion" class="check" hidden>
+              <input id="proporcion" type="checkbox" checked> Mantener proporción
+            </label>
+            <p id="nota-proporcion" class="nota" hidden>Cada imagen se ajusta para caber dentro de ese ancho y alto.</p>
+
+            <div id="fila-porcentaje" class="fila-num" hidden>
+              <label class="sub" for="porcentaje">Porcentaje</label>
+              <input id="porcentaje" type="number" min="1" value="50" inputmode="numeric">
+            </div>
+
+            <div id="fila-lado" class="fila-num" hidden>
+              <label class="sub" for="lado">Lado mayor (px)</label>
+              <input id="lado" type="number" min="1" value="1920" inputmode="numeric">
+            </div>
+
+            <label id="fila-no-agrandar" class="check" hidden>
+              <input id="no-agrandar" type="checkbox" checked> No agrandar
+            </label>
+          </div>
+
+          <div class="grupo">
+            <label class="check">
+              <input id="objetivo-activar" type="checkbox"> Limitar el peso del archivo
+            </label>
+            <div id="fila-objetivo" class="fila-num" hidden>
+              <label class="sub" for="objetivo-mb">Menos de (MB)</label>
+              <input id="objetivo-mb" type="number" min="0.01" step="0.1" value="1" inputmode="decimal">
+            </div>
+            <p id="objetivo-nota" class="nota" hidden>No disponible en PNG. Usa JPEG o WebP, o reduce el tamaño.</p>
+          </div>
+
+          <div class="grupo">
+            <label for="plantilla">Nombre de los archivos</label>
+            <input id="plantilla" type="text" value="{nombre}.{ext}" maxlength="120" spellcheck="false" autocomplete="off">
+            <p class="nota">Variables: {nombre} {ancho} {alto} {ext} {n} {fecha}</p>
+            <p id="plantilla-ejemplo" class="nota"></p>
+          </div>
+
+          <div class="grupo">
+            <label for="preset-nombre">Guardar estos ajustes como preset</label>
+            <div class="fila-guardar">
+              <input id="preset-nombre" type="text" maxlength="30" placeholder="Nombre del preset" autocomplete="off">
+              <button id="preset-guardar" class="boton pequeno" type="button">Guardar</button>
+            </div>
+            <p class="nota">Se guarda solo en este navegador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo">
+      <h2 id="dialogo-titulo"></h2>
+      <div id="comp-dialogo"></div>
+      <button id="cerrar-dialogo" class="boton secundario" type="button">Cerrar</button>
+    </dialog>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
